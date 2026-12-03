@@ -4,8 +4,7 @@ set -eu
 
 cd -- "$(dirname -- "$0")"
 
-demo_dir=$(mktemp -d /tmp/task31-demo.XXXXXXXX)
-socket_path=$demo_dir/socket
+socket_path=./task31.sock
 server_pid=
 client_a_pid=
 client_b_pid=
@@ -19,7 +18,6 @@ cleanup()
         fi
     done
     rm -f "$socket_path"
-    rmdir "$demo_dir"
 }
 
 trap cleanup EXIT

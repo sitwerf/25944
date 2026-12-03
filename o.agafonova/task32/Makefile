@@ -8,18 +8,18 @@ AIO_LIBS = `case "$$(uname -s)" in SunOS|Linux) printf '%s' '-lrt';; esac`
 all: server client client1 client2
 
 server: server.c socket_io.h
-	$(CC) $(CFLAGS) server.c -o $@ -pthread $(SOCKET_LIBS) $(AIO_LIBS)
+	@$(CC) $(CFLAGS) server.c -o $@ -pthread $(SOCKET_LIBS) $(AIO_LIBS)
 
 client: client.c socket_io.h terminal_input.h
-	$(CC) $(CFLAGS) client.c -o $@ $(SOCKET_LIBS)
+	@$(CC) $(CFLAGS) client.c -o $@ $(SOCKET_LIBS)
 
 client1 client2: client
-	cp client $@
+	@cp client $@
 
 run: all
-	./demo.sh
+	@./demo.sh
 
 demo: run
 
 clean:
-	rm -f server client client1 client2 task32.sock
+	@rm -f server client client1 client2 task32.sock

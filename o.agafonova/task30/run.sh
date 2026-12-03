@@ -4,8 +4,7 @@ set -eu
 
 cd -- "$(dirname -- "$0")"
 
-run_dir=$(mktemp -d /tmp/task30-run.XXXXXXXX)
-socket_path=$run_dir/socket
+socket_path=./task30.sock
 server_pid=
 
 cleanup()
@@ -15,7 +14,6 @@ cleanup()
         wait "$server_pid" 2>/dev/null || :
     fi
     rm -f "$socket_path"
-    rmdir "$run_dir"
 }
 
 trap cleanup EXIT

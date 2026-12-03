@@ -13,9 +13,10 @@ client: client.c socket_io.h terminal_input.h
 	$(CC) $(CFLAGS) client.c -o $@ $(LDLIBS)
 
 run: all
-	./demo.sh
+	./run.sh
 
-demo: run
+demo: all
+	./demo.sh
 
 clean:
 	rm -f server client task30.sock

@@ -1,17 +1,23 @@
 CC = gcc
 CFLAGS = -std=c11 -Wall -Wextra -Wpedantic -g
-SOCKET_LIBS = `if [ "$$(uname -s)" = SunOS ]; then printf '%s' '-lsocket -lnsl'; fi`
-AIO_LIBS = `case "$$(uname -s)" in SunOS|Linux) printf '%s' '-lrt';; esac`
+SYSTEM = $(shell uname -s)
+THREAD_FLAGS = -pthread
+
+ifeq ($(SYSTEM),SunOS)
+LDLIBS = -lsocket -lnsl -lrt
+else ifeq ($(SYSTEM),Linux)
+LDLIBS = -lrt
+endif
 
 .PHONY: all run demo clean
 
 all: server client client1 client2
 
 server: server.c socket_io.h
-	@$(CC) $(CFLAGS) server.c -o $@ -pthread $(SOCKET_LIBS) $(AIO_LIBS)
+	@$(CC) $(CFLAGS) $(THREAD_FLAGS) server.c -o $@ $(LDLIBS)
 
 client: client.c socket_io.h terminal_input.h
-	@$(CC) $(CFLAGS) client.c -o $@ $(SOCKET_LIBS)
+	@$(CC) $(CFLAGS) client.c -o $@ $(LDLIBS)
 
 client1 client2: client
 	@cp client $@

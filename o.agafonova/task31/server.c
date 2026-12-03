@@ -166,16 +166,13 @@ static int serve(int listener, int demo)
         }
 
         for (int i = 1; i <= MAX_CLIENTS; i++) {
-            int was_open;
-
             if (fds[i].fd == -1) continue;
-            was_open = fds[i].fd != -1;
             if (handle_client(&fds[i], &client_ids[i]) == -1) {
                 status = EXIT_FAILURE;
                 stop_requested = 1;
                 break;
             }
-            if (demo && was_open && fds[i].fd == -1) finished++;
+            if (demo && fds[i].fd == -1) finished++;
         }
 
         if (demo && finished == 2) break;

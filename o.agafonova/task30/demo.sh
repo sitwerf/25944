@@ -21,8 +21,6 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 trap 'exit 129' HUP
 
-printf '%s\n' 'Задача 30: сервер и один клиент запущены в этом терминале.'
-
 ./server "$socket_path" &
 server_pid=$!
 

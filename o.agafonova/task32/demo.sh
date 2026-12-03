@@ -25,8 +25,6 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 trap 'exit 129' HUP
 
-printf '%s\n' 'Задача 32: AIO-сервер и два клиента запущены в этом терминале.'
-
 ./server --demo "$socket_path" &
 server_pid=$!
 

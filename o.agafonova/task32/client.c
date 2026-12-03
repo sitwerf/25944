@@ -41,8 +41,8 @@ static int delay_ms(const char *text)
     char *end;
     long value = strtol(text, &end, 10);
 
-    return end != text && *end == '\0' && value >= 0 && value <= 5000
-               ? (int)value : -1;
+    if (end == text || *end != '\0' || value < 0 || value > 5000) return -1;
+    return (int)value;
 }
 
 static int send_demo(int connection, unsigned char letter, int pause, int offset)
@@ -247,8 +247,13 @@ int main(int argc, char *argv[])
     int manual;
 
     name = name ? name + 1 : argv[0];
-    named_client = strcmp(name, "client1") == 0 ? 1 :
-                   strcmp(name, "client2") == 0 ? 2 : 0;
+    if (strcmp(name, "client1") == 0) {
+        named_client = 1;
+    } else if (strcmp(name, "client2") == 0) {
+        named_client = 2;
+    } else {
+        named_client = 0;
+    }
     manual = named_client && argc > 1 && strcmp(argv[1], "--manual") == 0;
 
     if (named_client && (demo || file_mode || argc > (manual ? 3 : 2))) {
@@ -277,10 +282,15 @@ int main(int argc, char *argv[])
         return EXIT_FAILURE;
     }
 
-    path = manual ? (argc == 3 ? argv[2] : DEFAULT_SOCKET) :
-           auto_demo ? DEFAULT_SOCKET :
-           (demo || file_mode) ? argv[3] :
-           (argc == 2 ? argv[1] : DEFAULT_SOCKET);
+    if (manual) {
+        path = argc == 3 ? argv[2] : DEFAULT_SOCKET;
+    } else if (auto_demo) {
+        path = DEFAULT_SOCKET;
+    } else if (demo || file_mode) {
+        path = argv[3];
+    } else {
+        path = argc == 2 ? argv[1] : DEFAULT_SOCKET;
+    }
 
     if (make_address(&address, path) == -1) {
         perror("socket path");
